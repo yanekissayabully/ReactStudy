@@ -5,17 +5,14 @@ import { notFound, useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import ItemForm, { EMPTY_INPUT } from "@/components/ItemForm";
 import StateMessage from "@/components/StateMessage";
-import {
-  useCreateItem,
-  useItem,
-  useUpdateItem,
-} from "@/hooks/useItemsApi";
+import { useItem } from "@/hooks/useItem";
+import { useItemActions } from "@/hooks/useItemActions";
 import { messageOf, toInput } from "@/lib/items";
 import type { ItemInput } from "@/lib/types";
 
 export function NewItemView() {
   const router = useRouter();
-  const create = useCreateItem();
+  const { create } = useItemActions();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -23,7 +20,7 @@ export function NewItemView() {
     setSaving(true);
     setError(null);
     try {
-      const created = await create.mutateAsync(input);
+      const created = await create(input);
       router.push(`/items/${created.id}`);
     } catch (e) {
       setError(messageOf(e));
@@ -54,13 +51,13 @@ export function EditItemView() {
 function EditLoaded({ id }: { id: number }) {
   const router = useRouter();
   const {
-    data: item,
+    item,
     error: loadError,
     isPending,
     isError,
-    refetch,
+    retry,
   } = useItem(id);
-  const update = useUpdateItem(id);
+  const { update } = useItemActions();
 
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -69,7 +66,7 @@ function EditLoaded({ id }: { id: number }) {
     setSaving(true);
     setError(null);
     try {
-      await update.mutateAsync(input);
+      await update(id, input);
       router.push(`/items/${id}`);
     } catch (e) {
       setError(messageOf(e));
@@ -93,12 +90,12 @@ function EditLoaded({ id }: { id: number }) {
         tone="error"
         title="Could not load this item"
         actions={
-          <button type="button" className="btn" onClick={() => void refetch()}>
+          <button type="button" className="btn" onClick={retry}>
             Try again
           </button>
         }
       >
-        {loadError.message}
+        {loadError}
       </StateMessage>
     );
   }
