@@ -1,4 +1,9 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, isAnyOf } from "@reduxjs/toolkit";
+import {
+  createItem,
+  deleteItem,
+  updateItem,
+} from "../thunks/itemsThunks";
 import type { DashboardState } from "../state";
 import { fetchAllItems } from "../thunks/dashboardThunks";
 
@@ -35,7 +40,13 @@ const dashboardSlice = createSlice({
         }
         state.status = "failed";
         state.error = action.error.message ?? "Unknown error";
-      });
+      })
+      .addMatcher(
+        isAnyOf(createItem.fulfilled, updateItem.fulfilled, deleteItem.fulfilled),
+        (state) => {
+          state.fetchedAt = null;
+        },
+      );
   },
 });
 
