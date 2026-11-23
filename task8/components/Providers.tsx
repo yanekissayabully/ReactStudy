@@ -1,22 +1,23 @@
 "use client";
 
-import { QueryClientProvider } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
+import { Provider } from "react-redux";
 import { AuthProvider } from "@/context/AuthContext";
-import { makeQueryClient } from "@/lib/queryClient";
+import { makeStore } from "@/lib/store/store";
+import { refreshAfterReconnect } from "@/lib/store/thunks/itemsThunks";
 
 export default function Providers({ children }: { children: ReactNode }) {
-  const [queryClient] = useState(makeQueryClient);
+  const [store] = useState(makeStore);
 
   useEffect(() => {
-    const onOnline = () => void queryClient.invalidateQueries();
+    const onOnline = () => void store.dispatch(refreshAfterReconnect());
     window.addEventListener("online", onOnline);
     return () => window.removeEventListener("online", onOnline);
-  }, [queryClient]);
+  }, [store]);
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <Provider store={store}>
       <AuthProvider>{children}</AuthProvider>
-    </QueryClientProvider>
+    </Provider>
   );
 }
