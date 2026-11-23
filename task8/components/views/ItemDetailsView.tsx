@@ -7,11 +7,8 @@ import ItemActions from "@/components/ItemActions";
 import StateMessage from "@/components/StateMessage";
 import StatusBadge from "@/components/StatusBadge";
 import StatusControls from "@/components/StatusControls";
-import {
-  useDeleteItem,
-  useItem,
-  useUpdateItem,
-} from "@/hooks/useItemsApi";
+import { useItem } from "@/hooks/useItem";
+import { useItemActions } from "@/hooks/useItemActions";
 import { formatDate, formatMoney, messageOf } from "@/lib/items";
 import { statusChanges, type StatusAction } from "@/lib/status";
 import styles from "@/styles/ItemDetailsView.module.css";
@@ -26,9 +23,8 @@ export default function ItemDetailsView() {
 
 function LoadedItem({ id }: { id: number }) {
   const router = useRouter();
-  const { data: item, error, isPending, isError, refetch } = useItem(id);
-  const update = useUpdateItem(id);
-  const remove = useDeleteItem(id);
+  const { item, error, isPending, isError, isMissing, retry } = useItem(id);
+  const { update, remove } = useItemActions();
 
   const [busy, setBusy] = useState<"status" | "remove" | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -42,7 +38,7 @@ function LoadedItem({ id }: { id: number }) {
     setBusy("status");
     setActionError(null);
     try {
-      await update.mutateAsync(statusChanges(action));
+      await update(id, statusChanges(action));
     } catch (e) {
       setActionError(messageOf(e));
     } finally {
@@ -54,7 +50,7 @@ function LoadedItem({ id }: { id: number }) {
     setBusy("remove");
     setActionError(null);
     try {
-      await remove.mutateAsync();
+      await remove(id);
       router.push("/items");
     } catch (e) {
       setActionError(messageOf(e));
@@ -99,18 +95,18 @@ function LoadedItem({ id }: { id: number }) {
           tone="error"
           title="Could not load this item"
           actions={
-            <button type="button" className="btn" onClick={() => void refetch()}>
+            <button type="button" className="btn" onClick={retry}>
               Try again
             </button>
           }
         >
-          {error.message}
+          {error}
         </StateMessage>
       </>
     );
   }
 
-  if (!item) {
+  if (!item || isMissing) {
     return (
       <>
         {nav}
