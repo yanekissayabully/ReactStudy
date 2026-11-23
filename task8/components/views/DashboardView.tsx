@@ -1,24 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import StateMessage from "@/components/StateMessage";
 import StatusBadge, { statusLabel } from "@/components/StatusBadge";
-import { useAllItems } from "@/hooks/useItemsApi";
+import { useDashboard } from "@/hooks/useDashboard";
 import { formatMoney } from "@/lib/items";
-import {
-  applyFilters,
-  computeStats,
-  type Breakdown,
-  type Filters,
-} from "@/lib/stats";
+import type { Breakdown, Filters } from "@/lib/stats";
 import { CATEGORIES, STATUSES, type Category, type Status } from "@/lib/types";
 import styles from "@/styles/DashboardView.module.css";
 
 export default function DashboardView() {
-  const { data, error, isError, isFetching, refetch } = useAllItems();
-  const reload = () => void refetch();
-
   const [filters, setFilters] = useState<Filters>({
     category: "all",
     status: "all",
@@ -26,9 +18,9 @@ export default function DashboardView() {
 
   const [today] = useState(() => new Date());
 
-  const stats = useMemo(
-    () => (data ? computeStats(applyFilters(data, filters), today) : null),
-    [data, filters, today],
+  const { stats, error, isError, isFetching, reload } = useDashboard(
+    filters,
+    today,
   );
 
   const header = (
@@ -43,7 +35,7 @@ export default function DashboardView() {
     </div>
   );
 
-  if (isError && !data) {
+  if (isError) {
     return (
       <>
         {header}
@@ -56,7 +48,7 @@ export default function DashboardView() {
             </button>
           }
         >
-          {error?.message}
+          {error}
         </StateMessage>
       </>
     );
