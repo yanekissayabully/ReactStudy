@@ -5,7 +5,7 @@ import ItemCard from "@/components/ItemCard";
 import ItemsToolbar from "@/components/ItemsToolbar";
 import Pagination from "@/components/Pagination";
 import StateMessage from "@/components/StateMessage";
-import { useItemsList } from "@/hooks/useItemsApi";
+import { useItemsList } from "@/hooks/useItemsList";
 import { DEFAULT_QUERY, useItemsQuery } from "@/hooks/useItemsQuery";
 import type { ItemsPage } from "@/lib/types";
 import styles from "@/styles/ItemsView.module.css";
@@ -13,8 +13,7 @@ import styles from "@/styles/ItemsView.module.css";
 export default function ItemsView() {
   const { query, update, isFiltered } = useItemsQuery();
 
-  const { data, error, isError, isFetching, isPlaceholderData, refetch } =
-    useItemsList(query);
+  const { data, error, isError, isRefreshing, retry } = useItemsList(query);
 
   const reset = () =>
     update({
@@ -47,10 +46,10 @@ export default function ItemsView() {
       <Results
         isError={isError}
         data={data}
-        error={error?.message ?? null}
-        refreshing={isFetching && isPlaceholderData}
+        error={error}
+        refreshing={isRefreshing}
         isFiltered={isFiltered}
-        onRetry={() => void refetch()}
+        onRetry={retry}
         onReset={reset}
         onPage={(page) => update({ page })}
       />
