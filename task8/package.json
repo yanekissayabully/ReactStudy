@@ -12,11 +12,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@tanstack/react-query": "^5.107.1",
+    "@reduxjs/toolkit": "^2.15.0",
     "firebase": "^13.3.0",
     "next": "16.3.7",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "react-redux": "^9.3.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.3",
