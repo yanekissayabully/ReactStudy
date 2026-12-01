@@ -1,0 +1,60 @@
+.account {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.account dl {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  width: 100%;
+  margin: 0;
+}
+
+.account dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.account dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.staff {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.staff p {
+  margin: 0;
+}
+
+.rename {
+  display: flex;
+  gap: 8px;
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+}
+
+.list li a {
+  flex: 1 1 200px;
+  overflow-wrap: anywhere;
+}

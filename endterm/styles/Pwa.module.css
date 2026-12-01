@@ -1,0 +1,24 @@
+.offline {
+  margin: 0;
+  padding: 8px 16px;
+  background: var(--amber);
+  color: #2b1c00;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.update {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 30;
+  display: grid;
+  gap: 10px;
+  max-width: calc(100% - 32px);
+  padding: 16px;
+  border: 1px solid var(--ecto);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  box-shadow: var(--shadow);
+}

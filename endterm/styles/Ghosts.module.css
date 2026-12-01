@@ -1,0 +1,169 @@
+.card {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--violet);
+}
+
+.card h3,
+.card p {
+  margin: 0;
+  text-align: center;
+}
+
+.common {
+  border-color: var(--line);
+}
+.rare {
+  border-color: rgb(110 203 255 / 40%);
+}
+.epic {
+  border-color: rgb(255 122 195 / 45%);
+}
+.legendary {
+  border-color: rgb(255 200 87 / 60%);
+  background: linear-gradient(170deg, rgb(255 200 87 / 12%), var(--bg-raised) 45%);
+}
+
+.cardAvatar {
+  justify-self: center;
+}
+
+.card:hover .cardAvatar {
+  animation: float 1.8s ease-in-out infinite;
+}
+
+/* The whole card opens the details; buttons stay above the link. */
+.cardLink {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.cardLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.favorite {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.heart {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--pink);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.heart:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.favoriteError {
+  max-width: 180px;
+  font-size: 0.72rem;
+  color: var(--red);
+}
+
+.filters {
+  display: grid;
+  gap: 14px;
+}
+
+.searchRow {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) 220px auto;
+  align-items: end;
+}
+
+.filterGrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.results {
+  transition: opacity 0.2s ease;
+}
+
+.stale {
+  opacity: 0.5;
+}
+
+.details {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: start;
+}
+
+.portrait {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.portraitAvatar {
+  animation: float 4s ease-in-out infinite;
+}
+
+.quote {
+  margin: 0;
+  font-style: italic;
+  color: var(--ecto);
+}
+
+.facts {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  margin: 0;
+}
+
+.facts div {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+
+.facts dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .details,
+  .searchRow {
+    grid-template-columns: 1fr;
+  }
+
+  .filterGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

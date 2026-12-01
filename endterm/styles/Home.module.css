@@ -1,0 +1,83 @@
+.hero {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  padding-block: 24px 36px;
+}
+
+.kicker {
+  color: var(--ecto);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.title {
+  font-size: clamp(2rem, 6vw, 3.8rem);
+}
+
+.title span {
+  display: block;
+  font-size: 2.1em;
+  line-height: 1;
+  color: var(--ecto);
+  text-shadow: 0 0 36px rgb(141 255 181 / 60%);
+}
+
+.lead {
+  max-width: 46ch;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.mascots {
+  position: relative;
+  min-height: 330px;
+}
+
+.mascots > svg {
+  position: absolute;
+  animation: float 5s ease-in-out infinite;
+}
+
+.mascots > svg:nth-child(1) {
+  top: 30px;
+  left: calc(50% - 115px);
+}
+
+.mascots > svg:nth-child(2) {
+  top: 0;
+  left: 0;
+  animation-delay: 1.2s;
+}
+
+.mascots > svg:nth-child(3) {
+  right: 0;
+  bottom: 0;
+  animation-delay: 2.4s;
+}
+
+.steps {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps span {
+  font-size: 2rem;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .mascots {
+    min-height: 280px;
+  }
+}

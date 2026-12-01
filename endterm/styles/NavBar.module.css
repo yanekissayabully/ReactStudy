@@ -1,0 +1,140 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+  background: rgb(11 8 22 / 88%);
+  backdrop-filter: blur(10px);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  min-height: 64px;
+}
+
+.logo {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--ecto);
+  text-decoration: none;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+}
+
+.status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.online {
+  color: var(--ecto);
+}
+
+.offline {
+  color: var(--amber);
+}
+
+.nav {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.link {
+  max-width: 180px;
+  overflow: hidden;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link:hover {
+  background: var(--bg-soft);
+}
+
+.link[aria-current="page"] {
+  background: var(--bg-soft);
+  color: var(--ecto);
+  font-weight: 700;
+}
+
+.languages {
+  display: inline-flex;
+  order: 1;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.language {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.language[aria-pressed="true"] {
+  background: var(--bg-soft);
+  color: var(--ecto);
+  font-weight: 700;
+}
+
+/* Two classes: must win over the global .btn display. */
+.bar .burger {
+  display: none;
+  margin-left: auto;
+}
+
+@media (max-width: 860px) {
+  .bar .burger {
+    display: inline-flex;
+    order: 2;
+    margin-left: 0;
+  }
+
+  .languages {
+    margin-left: auto;
+  }
+
+  .nav {
+    order: 3;
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 12px;
+  }
+
+  .open {
+    display: flex;
+  }
+
+  .link {
+    max-width: none;
+  }
+}

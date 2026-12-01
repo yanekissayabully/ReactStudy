@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Everything a user owns lives under users/{userId}.
+    // Nobody else can read or write it.
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      match /places/{placeId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.name is string
+          && request.resource.data.name.size() >= 3
+          && request.resource.data.name.size() <= 60
+          && request.resource.data.residents >= 1
+          && request.resource.data.residents <= 12;
+      }
+
+      match /nights/{nightId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+  }
+}

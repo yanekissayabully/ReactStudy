@@ -1,0 +1,139 @@
+.state {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 44px 20px;
+  text-align: center;
+}
+
+.stateIcon {
+  font-size: 2.6rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.error {
+  border-color: var(--red);
+}
+
+.feedbackError,
+.feedbackSuccess {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--red);
+  color: var(--red);
+}
+
+.feedbackSuccess {
+  border-color: var(--ecto);
+  color: var(--ecto);
+}
+
+.skeleton {
+  height: 240px;
+  border-radius: var(--radius);
+  background: linear-gradient(100deg, var(--bg-raised) 30%, var(--bg-soft) 50%, var(--bg-raised) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position-x: -200%;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.fieldError {
+  font-size: 0.8rem;
+  color: var(--red);
+}
+
+.meter {
+  display: grid;
+  gap: 4px;
+}
+
+.meterHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.7s ease;
+}
+
+.ecto {
+  background: var(--ecto);
+}
+.violet {
+  background: var(--violet);
+}
+.pink {
+  background: var(--pink);
+}
+.amber {
+  background: var(--amber);
+}
+.red {
+  background: var(--red);
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pageSize {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.pageSize select {
+  width: auto;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.breadcrumbs li + li::before {
+  content: "/";
+  margin-right: 8px;
+}

@@ -1,0 +1,18 @@
+.form {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 440px);
+  margin-inline: auto;
+}
+
+.rules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.ok {
+  color: var(--ecto);
+}
